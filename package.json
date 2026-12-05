@@ -10,7 +10,8 @@
   },
   "main": "app.js",
   "devDependencies": {
-    "vite": "^8.3.5"
+    "vite": "^8.3.5",
+    "wrangler": "^4.171.0"
   },
   "scripts": {
     "dev": "vite",
@@ -22,6 +23,7 @@
   "license": "ISC",
   "allowScripts": {
     "vite@8.4.0": true,
-    "@google/genai@2.32.0": true
+    "@google/genai@2.32.0": true,
+    "wrangler@4.171.0": true
   }
 }

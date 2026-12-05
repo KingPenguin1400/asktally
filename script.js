@@ -266,6 +266,15 @@ submitImageButton.addEventListener("click", async (e) => {
             })
         });
 
+        if (!response.ok) {
+            const errorText = await response.text();
+
+            console.error("Server Error:");
+            console.error(errorText);
+
+            throw new Error(errorText);
+        }
+
         const data = await response.json();
 
         console.log(`Full Tally Response: ${data}`);
