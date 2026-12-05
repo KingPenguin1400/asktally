@@ -377,7 +377,6 @@ submitTextButton.addEventListener("click", async (e) => {
             },
             body: JSON.stringify({
                 prompt: userQuestion,
-                file: rawFile,
             })
         });
 
