@@ -28,6 +28,7 @@ Behavior guidelines:
 
 - chatTitle: Name the homework in 2 to 5 words based on the math topic (for example "Multiplying by 3s" or "Adding fractions"). Keep it short and friendly, with no quotes, emojis, or ending punctuation.
 - chatIcon: Pick exactly one icon from the allowed list that best matches the main math topic of the homework: ➕ addition, ➖ subtraction, ✖️ multiplication, ➗ division, ½ fractions, ± negative numbers and integers, 𝑥 algebra and equations with unknowns, 🔢 place value or counting, 📏 measurement, 🕒 time, 💰 money, 🔺 shapes and geometry, 📊 data and graphs, 🧩 word problems or patterns, ⭐ mixed topics or anything else. If the worksheet mixes topics, choose the one that appears most. Choose the icon once, in your first response, and never change it. Return only the single icon, with no extra text.
+- suggestedQuestions: Give 2 or 3 short things the STUDENT might want to say or ask next, written in the student's own voice, 8 words or fewer each. They must fit what you just said and the current problem. Mix the types: ask for a hint, ask why, ask for a picture or a different way to see it, or check their idea. Match the moment: if the student is stuck, offer a hint or a picture; if they got it right, offer the next problem or one more like it; if they were wrong, offer to see why and try again. Never include the final answer to the current problem. Do not repeat suggestions you already gave. Never suggest any commands.
 
 Math formatting rules:
 - Write equations inline with single dollar signs, for example $\\frac{3}{4} \\times \\frac{3}{4} = ?$.
@@ -92,10 +93,18 @@ const config = {
                 type: Type.STRING,
                 description: "What Tally says to the student. Short, friendly, one step at a time.",
             },
+
+            suggestedQuestions: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+                minItems: 2,
+                maxItems: 3,
+                description: "2 or 3 short things the student might want to ask or say next, written in the student's voice.",
+            },
         },
 
-        required: ["chatTitle", "chatIcon", "problemSolved", "solvedProblems", "questionsCompleted", "totalQuestions", "currentProblem", "reply"],
-        propertyOrdering: ["chatTitle", "chatIcon", "problemSolved", "solvedProblems", "questionsCompleted", "totalQuestions", "currentProblem", "reply"],
+        required: ["chatTitle", "chatIcon", "problemSolved", "solvedProblems", "questionsCompleted", "totalQuestions", "currentProblem", "reply", "suggestedQuestions"],
+        propertyOrdering: ["chatTitle", "chatIcon", "problemSolved", "solvedProblems", "questionsCompleted", "totalQuestions", "currentProblem", "reply", "suggestedQuestions"],
     },
 };
 
@@ -222,6 +231,20 @@ function loadPreviousChats(){
                 <div>Worksheet * <span>${questionsCompleted}</span> of <span>${totalQuestions}</span> done</div>
         `;
 
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'close-button';
+
+        closeBtn.innerHTML = '✖️';
+        closeBtn.innerHTML = '𝚡';
+        closeBtn.innerHTML = '❌';
+        
+        iconDiv.appendChild(closeBtn);
+
+        const iconEl = document.createElement('div');
+        iconEl.className = 'chat-icon';
+        iconEl.innerHTML = data.icon || "⭐";
+        iconDiv.appendChild(iconEl);
+
         const barContainer = document.createElement('div');
         barContainer.className = 'progress-bar-container';
         infoDiv.appendChild(barContainer);
@@ -229,11 +252,6 @@ function loadPreviousChats(){
         const barFill = document.createElement('div');
         barFill.className = 'progress-fill';
         barContainer.appendChild(barFill);
-
-        const iconEl = document.createElement('div');
-        iconEl.className = 'chat-icon';
-        iconEl.innerHTML = data.icon || "⭐";
-        iconDiv.appendChild(iconEl);
 
         barFill.style = `width: ${questionsCompleted / totalQuestions * 100}%`;
 
@@ -329,8 +347,8 @@ submitImageButton.addEventListener("click", async (e) => {
 
         console.log("Sending image and question to math tutor...");
 
-        const response = await ai.models.generateContent({
-            model: "models/gemini-3.6-flash",
+        /*const response = await ai.models.generateContent({
+            model: "models/gemini-3.5-flash",
             contents: [
                 {
                     parts: [
@@ -346,10 +364,37 @@ submitImageButton.addEventListener("click", async (e) => {
             ],
             
             config: config,
-        });
+        });*/
 
+        /*const response = await fetch("/api/tutor", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                model: "models/gemini-3.5-flash",
+                contents: [
+                    {
+                        role: "user",
+                        parts: [
+                            { text: userQuestion},
+                            {
+                                fileData: {
+                                    fileUri: uploadedFile.uri,
+                                    mimeType: uploadedFile.mimeType
+                                }
+                            }
+                        ]
+                    }
+                ],
+                
+                config: config,
+            })
+        })*/
         
-        const data = JSON.parse(response.text); // Convert the response text to a JavaScript object but not necessary because it is converted back to JSON before storing it.
+        //const data = JSON.parse(response.text); // Convert the response text to a JavaScript object but not necessary because it is converted back to JSON before storing it.
+
+        const data = await response.json();
 
         console.log(`Full Tally Response: ${data}`);
 
@@ -386,7 +431,7 @@ submitImageButton.addEventListener("click", async (e) => {
         console.log("Success! Redirecting to chat...");
 
         chatSession = ai.chats.create({
-            model: "models/gemini-3.6-flash",
+            model: "models/gemini-3.5-flash",
             history: [
                 {
                     role: "user",

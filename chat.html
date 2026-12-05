@@ -51,11 +51,16 @@
             Waiting for response...
         </div>
 
-        <div class="input-area">
-            <textarea type="text" id="chatInput" placeholder="Enter a follow-up question..."></textarea>
-            <button type="submit" id="userQuestionSubmit" class="submit-btn">
-                <span class="return-symbol">⮐</span>
-            </button>
+        <div class="input-area-parent">
+            <div id="suggested-area" class="suggested-area">
+                <button class="suggested-question">Give me a hint</button>
+            </div>
+            <div class="input-area">
+                <textarea type="text" id="chatInput" placeholder="Enter a follow-up question..."></textarea>
+                <button type="submit" id="userQuestionSubmit" class="submit-btn">
+                    <span class="return-symbol">⮐</span>
+                </button>
+            </div>
         </div>
     </div>
 

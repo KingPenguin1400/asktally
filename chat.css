@@ -195,6 +195,23 @@ hr{
     margin-bottom: 8px;
 }
 
+.input-area-parent{
+    display: flex;
+    flex-direction: column;
+    max-width: 90%;
+}
+
+.suggested-area{
+    width: 90%;
+    align-items: right;
+    justify-content: right;
+    text-align: right;
+}
+
+.suggested-question{
+    width: fit-content;
+}
+
 .input-area{
     display: flex;
     flex-direction: row;
@@ -204,7 +221,7 @@ hr{
     align-items: center;
     justify-content: center;
     max-height: 1.5rem;
-    width: 90%;
+    width: 100%;
     padding: 20px;
 }
 

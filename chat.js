@@ -26,6 +26,7 @@ Behavior guidelines:
 
 - chatTitle: Name the homework in 2 to 5 words based on the math topic (for example "Multiplying by 3s" or "Adding fractions"). Keep it short and friendly, with no quotes, emojis, or ending punctuation.
 - chatIcon: Pick exactly one icon from the allowed list that best matches the main math topic of the homework: ➕ addition, ➖ subtraction, ✖️ multiplication, ➗ division, ½ fractions, ± negative numbers and integers, 𝑥 algebra and equations with unknowns, 🔢 place value or counting, 📏 measurement, 🕒 time, 💰 money, 🔺 shapes and geometry, 📊 data and graphs, 🧩 word problems or patterns, ⭐ mixed topics or anything else. If the worksheet mixes topics, choose the one that appears most. Choose the icon once, in your first response, and never change it. Return only the single icon, with no extra text.
+- suggestedQuestions: Give 2 or 3 short things the STUDENT might want to say or ask next, written in the student's own voice, 8 words or fewer each. They must fit what you just said and the current problem. Mix the types: ask for a hint, ask why, ask for a picture or a different way to see it, or check their idea. Match the moment: if the student is stuck, offer a hint or a picture; if they got it right, offer the next problem or one more like it; if they were wrong, offer to see why and try again. Never include the final answer to the current problem. Do not repeat suggestions you already gave. Never suggest any commands.
 
 Math formatting rules:
 - Write equations inline with single dollar signs, for example $\\frac{3}{4} \\times \\frac{3}{4} = ?$.
@@ -90,10 +91,18 @@ const config = {
                 type: Type.STRING,
                 description: "What Tally says to the student. Short, friendly, one step at a time.",
             },
+
+            suggestedQuestions: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+                minItems: 2,
+                maxItems: 3,
+                description: "2 or 3 short things the student might want to ask or say next, written in the student's voice.",
+            },
         },
 
-        required: ["chatTitle", "chatIcon", "problemSolved", "solvedProblems", "questionsCompleted", "totalQuestions", "currentProblem", "reply"],
-        propertyOrdering: ["chatTitle", "chatIcon", "problemSolved", "solvedProblems", "questionsCompleted", "totalQuestions", "currentProblem", "reply"],
+        required: ["chatTitle", "chatIcon", "problemSolved", "solvedProblems", "questionsCompleted", "totalQuestions", "currentProblem", "reply", "suggestedQuestions"],
+        propertyOrdering: ["chatTitle", "chatIcon", "problemSolved", "solvedProblems", "questionsCompleted", "totalQuestions", "currentProblem", "reply", "suggestedQuestions"],
     },
 };
 
@@ -191,6 +200,8 @@ const totalEl = document.getElementById('total-count');
 const progressBarContainer = document.getElementById('progress-bar-container');
 const fillEl = document.getElementById('progress-fill');
 
+const suggestedArea = document.getElementById('suggested-area');
+
 chatInput.value = "";
 
 function updateProgressUI(data) {
@@ -239,6 +250,20 @@ function updateProgressUI(data) {
     }*/
 }
 
+function showSuggestedQuestions(data) {
+    suggestedArea.innerHTML = "";
+
+    const suggestedQuestions = data.suggestedQuestions ? data.suggestedQuestions : ["Give me a hint ng", "Can you explain that again? ng", "What should I do next? ng"];
+    console.log(suggestedQuestions);
+    const length = suggestedQuestions.length;
+    for(let i = 0; i < length; i++){
+        const suggestedQuestionEl = document.createElement('button');
+        suggestedArea.appendChild(suggestedQuestionEl);
+        suggestedQuestionEl.className = "suggested-question";
+        suggestedQuestionEl.innerHTML = suggestedQuestions[i];
+    }
+}
+
 function appendMessageToUI(sender, data){
     let messageBubble = document.createElement('div');
     
@@ -278,6 +303,8 @@ function appendMessageToUI(sender, data){
     chatbox.scrollTop = chatbox.scrollHeight;
 
     updateProgressUI(data);
+
+    showSuggestedQuestions(data);
 
     triggerMathJax();
 }
@@ -327,6 +354,18 @@ function restoreChat(chat){
         }
     });
 }
+
+suggestedArea.addEventListener("click", (event) => {
+    const suggested = event.target.closest('.suggested-question');
+
+    if(suggested){
+        const question = suggested.innerHTML;
+        chatInput.innerText = question;
+        userQuestionSubmit.click();
+
+        //handleStudentReply(question);
+    }
+});
 
 document.addEventListener("DOMContentLoaded", () => {
     originalQuestionBox.innerHTML = '';

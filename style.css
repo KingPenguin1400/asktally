@@ -361,6 +361,16 @@ body{
     cursor: pointer;
 }
 
+
+.close-button{
+    background-color: transparent;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+}
+
 .iconDiv{
     width: 10%;
 }
@@ -399,6 +409,39 @@ body{
     width: 50%;
     height: 8px;
     border-radius: 999px;
+}
+
+/* Challenges */
+
+.challenges{
+    padding: 22px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.challenge-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.challenge-grid button{
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    color: #1B2559;
+    background: #CFF3E8;
+    border-radius: 20px;
+    height: 104px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 800;
 }
 
 /* Name Input Styles */
