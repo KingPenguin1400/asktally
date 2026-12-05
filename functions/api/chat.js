@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 
 export async function onRequestPost(context) {
 
@@ -106,10 +106,15 @@ export async function onRequestPost(context) {
         },
     };
 
-    const uploadedFile = await ai.files.upload({
+    /*const uploadedFile = await ai.files.upload({
         file: body.file,
         mimeType: body.fileMimeType
     });
+
+    fileData: {
+        fileUri: uploadedFile.uri,
+        mimeType: uploadedFile.mimeType
+    }*/
 
     const response = await ai.models.generateContent({
         model: "gemini-2.5-flash",
@@ -123,9 +128,9 @@ export async function onRequestPost(context) {
                         text: body.prompt
                     },
                     {
-                        fileData: {
-                            fileUri: uploadedFile.uri,
-                            mimeType: uploadedFile.mimeType
+                        inlineData: {
+                            mimeType: body.mimeType,
+                            data: body.imageData
                         }
                     }
                 ]
