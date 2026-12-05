@@ -4,7 +4,7 @@
   "description": "Tally is a math tutor app that uses AI to help students with their homework. It can analyze images of math problems and provide step-by-step solutions.",
   "type": "module",
   "dependencies": {
-    "@google/genai": "^2.31.0",
+    "@google/genai": "^2.32.0",
     "dotenv": "^18.0.9",
     "fs": "^0.0.1-security"
   },
@@ -21,6 +21,7 @@
   "author": "",
   "license": "ISC",
   "allowScripts": {
-    "vite@8.4.0": true
+    "vite@8.4.0": true,
+    "@google/genai@2.32.0": true
   }
 }
