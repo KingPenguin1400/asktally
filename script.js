@@ -320,8 +320,8 @@ submitImageButton.addEventListener("click", async (e) => {
             [
                 {
                     inlineData: {
-                        mimeType: body.mimeType,
-                        data: body.imageData
+                        mimeType: imagePayload.mimeType,
+                        data: imagePayload.imageData
                     },
                 },
                 { text: userQuestion },
@@ -406,23 +406,19 @@ submitTextButton.addEventListener("click", async (e) => {
 
         secondaryOutput.innerHTML = "Success! Redirecting to chat...";
 
-        chatSession = ai.chats.create({
-            model: "models/gemini-3.6-flash",
-            history: [
-                {
-                    role: "user",
-                    parts: 
-                [
-                    { text: userQuestion },
-                ],
-                },
-                {
-                    role: "model",
-                    parts: [{ text: data }]
-                },
+        const history = [
+            {
+                role: "user",
+                parts: 
+            [
+                { text: userQuestion },
             ],
-            config: config,
-        });
+            },
+            {
+                role: "model",
+                parts: [{ text: data }]
+            },
+        ];
 
         const id = newChatId();
         const ICONS = ["➕", "➖", "✖️", "➗", "½", "±", "𝑥", "🔢", "📏", "🕒", "💰", "🔺", "📊", "🧩", "⭐"];
@@ -432,7 +428,7 @@ submitTextButton.addEventListener("click", async (e) => {
             id,
             title: data.chatTitle,
             icon: chatIcon,
-            history: await chatSession.getHistory(),
+            history: history,
             solvedProblems: data.solvedProblems,
             questionsCompleted: data.questionsCompleted,
             totalQuestions: data.totalQuestions,
