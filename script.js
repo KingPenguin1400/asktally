@@ -301,7 +301,7 @@ submitImageButton.addEventListener("click", async (e) => {
         try {
             console.log(`Success! Storing image...`);
             primaryOutput.innerHTML = "Success! Storing image...";
-            sessionStorage.setItem('userImage', JSON.stringify(uploadedFile));
+            //sessionStorage.setItem('userImage', JSON.stringify(uploadedFile));
             sessionStorage.setItem('rawUserImage', rawFile);
             //console.log(`Success! Stored image: ${sessionStorage.getItem('userImage')}`);
             console.log(`Success! Stored image...`);
@@ -370,22 +370,30 @@ submitTextButton.addEventListener("click", async (e) => {
     try {
         console.log("Sending question to math tutor...");
 
-        const response = await ai.models.generateContent({
-            model: "models/gemini-3.6-flash",
-            contents: [
-                {
-                    parts: [
-                        { text: userQuestion}
-                    ]
-                }
-            ],
-
-            config: config,
+        const response = await fetch("/api/chattext", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                prompt: userQuestion,
+                file: rawFile,
+            })
         });
 
-        const data = JSON.parse(response.text); // Convert the response text to a JavaScript object but not necessary because it is converted back to JSON before storing it.
+        if (!response.ok) {
+            const errorText = await response.text();
 
-        console.log(`Full Tally Response: ${response.text}`);
+            console.error("Server Error:");
+            console.error(errorText);
+
+            throw new Error(errorText);
+        }
+
+        const rawdata = await response.json();
+        const data = JSON.parse(rawdata.text);
+
+        console.log(`Full Tally Response: ${data}`);
 
         secondaryOutput.innerHTML = "Success! Converting response from JSON...";
         console.log("Success! Converting response from JSON...");
