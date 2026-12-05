@@ -210,6 +210,13 @@ hr{
 
 .suggested-question{
     width: fit-content;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1B2559;
+    background-color: #DCE4F7;
+    border-radius: 20px;
+    padding: 10px;
+    margin: 4px;
 }
 
 .input-area{
