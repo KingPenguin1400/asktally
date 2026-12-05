@@ -276,7 +276,8 @@ submitImageButton.addEventListener("click", async (e) => {
             throw new Error(errorText);
         }
 
-        const data = await response.json();
+        const rawdata = await response.json();
+        const data = JSON.parse(rawdata.text); // Convert the response text to a JavaScript object but not necessary because it is converted back to JSON before storing it.
 
         console.log(`Full Tally Response: ${data}`);
 
