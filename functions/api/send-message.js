@@ -114,7 +114,7 @@ export async function onRequestPost(context) {
     }));
 
     const chat = ai.chats.create({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash",
         history: cleanHistory,
         config: config,
     });
