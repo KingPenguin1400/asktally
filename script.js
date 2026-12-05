@@ -263,6 +263,7 @@ submitImageButton.addEventListener("click", async (e) => {
                 prompt: userQuestion,
                 imageData: imagePayload,
                 mimeType: rawFile.type,
+                file: rawFile,
             })
         });
 
@@ -318,8 +319,8 @@ submitImageButton.addEventListener("click", async (e) => {
             [
                 {
                     inlineData: {
-                            mimeType: body.mimeType,
-                            data: body.imageData
+                        mimeType: body.mimeType,
+                        data: body.imageData
                     },
                 },
                 { text: userQuestion },

@@ -106,6 +106,11 @@ export async function onRequestPost(context) {
         },
     };
 
+    const uploadedFile = await ai.files.upload({
+        file: body.file,
+        mimeType: body.fileMimeType
+    });
+
     const response = await ai.models.generateContent({
         model: "gemini-2.5-flash",
 
@@ -118,9 +123,9 @@ export async function onRequestPost(context) {
                         text: body.prompt
                     },
                     {
-                        inlineData: {
-                            mimeType: body.mimeType,
-                            data: body.imageData
+                        fileData: {
+                            fileUri: uploadedFile.uri,
+                            mimeType: uploadedFile.mimeType
                         }
                     }
                 ]
