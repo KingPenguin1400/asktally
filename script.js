@@ -254,7 +254,7 @@ submitImageButton.addEventListener("click", async (e) => {
 
         console.log(`Making formdata with image and question for fetch...`);
 
-        const formData = new formData();
+        const formData = new FormData();
 
         formData.append("file", rawFile);
         formData.append("prompt", userQuestion);
