@@ -344,7 +344,7 @@ async function handleStudentReply(message){
         const response = await fetch("/api/send-message", {
             method: "POST",
             body: JSON.stringify({
-                history: newCleanHistory,
+                history: cleanHistory,
                 message: messageText
             })
         });
@@ -354,7 +354,7 @@ async function handleStudentReply(message){
         const rawdata = await response.json();
         const data = JSON.parse(rawdata.text);
 
-        const newNewCleanHistory = cleanHistory.concat([
+        const newNewCleanHistory = newCleanHistory.concat([
             {
                 role: 'model',
                 parts: [{ text: data }],

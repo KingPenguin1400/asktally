@@ -125,6 +125,14 @@ export async function onRequestPost(context) {
         message: body.message
     });
 
+    console.log(
+        JSON.stringify(body.history, null, 2)
+    );
+
+    console.log(
+        body.history.at(-1)
+    );
+
     return Response.json({
         text: response.text
     });
