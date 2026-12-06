@@ -275,7 +275,9 @@ submitImageButton.addEventListener("click", async (e) => {
             throw new Error(errorText);
         }
 
-        const rawdata = await response.json(); // i use this for the uploaded file uri and mimetype, and then parse the text for the rest of the data
+        const rawdata = await response.json();
+        console.log(`rawdata: ${rawdata}`);
+        console.log(`rawdata.text: ${rawdata.text}`);
         const data = JSON.parse(rawdata.text);
 
         console.log(rawdata.uploadedFile);
