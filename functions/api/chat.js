@@ -155,6 +155,11 @@ export async function onRequestPost(context) {
     });
 
     return Response.json({
-        text: response.text
+        text: response.text,
+
+        uploadedFile: {
+            uri: uploadedFile.uri,
+            mimeType: uploadedFile.mimeType
+        }
     });
 }
