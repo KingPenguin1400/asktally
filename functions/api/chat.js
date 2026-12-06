@@ -117,16 +117,14 @@ export async function onRequestPost(context) {
     }*/
 
     const response = await ai.models.generateContent({
-        model: "gemini-3.5-flash",
+        model: "models/gemini-3.5-flash",
 
         contents: [
             {
                 role: "user",
 
                 parts: [
-                    {
-                        text: body.prompt
-                    },
+                    { text: body.prompt },
                     {
                         inlineData: {
                             mimeType: body.mimeType,

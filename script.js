@@ -408,10 +408,7 @@ submitTextButton.addEventListener("click", async (e) => {
         const history = [
             {
                 role: "user",
-                parts: 
-            [
-                { text: userQuestion },
-            ],
+                parts: [{ text: userQuestion }],
             },
             {
                 role: "model",

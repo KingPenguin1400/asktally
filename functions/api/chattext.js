@@ -117,21 +117,9 @@ export async function onRequestPost(context) {
     }*/
 
     const response = await ai.models.generateContent({
-        model: "gemini-3.5-flash",
-
-        contents: [
-            {
-                role: "user",
-
-                parts: [
-                    {
-                        text: body.prompt
-                    }
-                ]
-            }
-        ],
-
-        config: config
+        model: "models/gemini-3.5-flash",
+        contents: body.prompt,
+        config: config,
     });
 
     return Response.json({

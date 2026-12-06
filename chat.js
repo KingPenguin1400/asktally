@@ -76,6 +76,7 @@ function deleteChat(id){
 }
 
 let chatSession = null;
+let cleanHistory = null;
 const chatbox = document.getElementById("tutorChatBox");
 
 const chatTitleEl = document.getElementById("chatTitle");
@@ -275,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const chat = loadChats(STORAGE_KEY)[id];
 
     console.log(typeof chat.history[1].parts[0].text)
-    const cleanHistory = chat.history.map((entry) => ({
+    cleanHistory = chat.history.map((entry) => ({
         role: entry.role,
         parts: entry.parts.map((p) =>
             typeof p.text === 'object' ? { text: JSON.stringify(p.text) } : p
@@ -328,7 +329,7 @@ async function handleStudentReply(message){
         const response = await fetch("/api/send-message", {
             method: "POST",
             body: JSON.stringify({
-                history: chat.history,
+                history: cleanHistory,
                 message: messageText
             })
         });
