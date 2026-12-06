@@ -254,17 +254,16 @@ submitImageButton.addEventListener("click", async (e) => {
 
         console.log("Sending image and question to math tutor...");
 
+        console.log(`Making formdata with image and question for fetch...`);
+
+        const formData = new formData();
+
+        formData.append("file", rawFile);
+        formData.append("prompt", userQuestion);
+
         const response = await fetch("/api/chat", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                prompt: userQuestion,
-                imageData: imagePayload,
-                file: rawFile,
-                mimeType: rawFile.type,
-            })
+            body: formData
         });
 
         if (!response.ok) {
