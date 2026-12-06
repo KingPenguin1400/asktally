@@ -121,7 +121,7 @@ export async function onRequestPost(context) {
     console.log(file.size);
 
     const uploadedFile = await ai.files.upload({
-        file: file,
+        file,
         config: {
             mimeType: file.mimeType
         }

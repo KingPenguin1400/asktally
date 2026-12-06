@@ -277,6 +277,7 @@ submitImageButton.addEventListener("click", async (e) => {
 
         const rawdata = await response.json();
         const data = JSON.parse(rawdata.text); // Convert the response text to a JavaScript object but not necessary because it is converted back to JSON before storing it.
+        console.log(data.uploadedFile);
 
         console.log(`Full Tally Response: ${data}`);
 
@@ -317,13 +318,13 @@ submitImageButton.addEventListener("click", async (e) => {
                 role: "user",
                 parts: 
             [
-                {
-                    inlineData: {
-                        mimeType: rawFile.type,
-                        data: imagePayload.imageData
-                    },
-                },
                 { text: userQuestion },
+                {
+                    fileData: {
+                        fileUri: data.uploadedFile.uri,
+                        mimeType: data.uploadedFile.mimeType
+                    }
+                },
             ],
             },
             {
