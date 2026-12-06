@@ -2,8 +2,6 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 export async function onRequestPost(context) {
 
-    const body = await context.request.json();
-
     const ai = new GoogleGenAI({
         apiKey: context.env.GEMINI_API_KEY
     });
@@ -123,7 +121,9 @@ export async function onRequestPost(context) {
     const uploadedFile = await ai.files.upload({
         file,
         config: {
-            mimeType: file.mimeType
+            mimeType: file.type,
+            /*maxFileSizeBytes: 10 * 1024 * 1024, // 10 MB
+            allowedMimeTypes: ["image/png", "image/jpeg", "image/jpg", "image/webp"]*/
         }
     });
 
