@@ -83,8 +83,8 @@ const chatTitleEl = document.getElementById("chatTitle");
 
 const savedResponse = sessionStorage.getItem('intialTutorResponse');
 const originalQuestion = sessionStorage.getItem('userQuestion');
-const originalImage = sessionStorage.getItem('userImage');
-const rawOriginalImage = sessionStorage.getItem('rawUserImage');
+const originalImage = sessionStorage.getItem('userImage') ? sessionStorage.getItem('userImage') : null;
+const rawOriginalImage = sessionStorage.getItem('rawUserImage') ? sessionStorage.getItem('rawUserImage') : null;
 
 let savedResponseData = null;
 try { savedResponseData = JSON.parse(savedResponse); } catch (e) { console.warn(e); }
@@ -211,7 +211,7 @@ function appendMessageToUI(sender, data){
     triggerMathJax();
 }
 
-function displayOriginalImage(){
+/*function displayOriginalImage(){
     const originalImage = document.createElement('img');
     originalQuestionBox.appendChild(originalImage);
     originalImage.alt = "Original image";
@@ -222,7 +222,7 @@ function displayOriginalImage(){
     originalImage.style.maxWidth = "100%";
     originalImage.style.height = "auto";
     console.log("Original image displayed.");
-}
+}*/
 
 function restoreChat(chat){
     chatbox.innerHTML = '';
