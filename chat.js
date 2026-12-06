@@ -352,7 +352,7 @@ async function handleStudentReply(message){
         loadingBubble.remove();
 
         const rawdata = await response.json();
-        const data = rawdata.text;
+        const data = JSON.parse(rawdata.text);
 
         const newNewCleanHistory = cleanHistory.concat([
             {
