@@ -119,7 +119,7 @@ export async function onRequestPost(context) {
     const response = await ai.models.generateContent({
         model: "models/gemini-3.5-flash",
         contents: body.prompt,
-        config: config,
+        config: config
     });
 
     return Response.json({

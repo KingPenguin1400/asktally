@@ -311,7 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
 async function handleStudentReply(message){
     const messageText = message.trim();
     const inputData = {"reply": messageText}; // Turn raw message input text into an object so it can be passed to appendMessageToUI
-    if(!messageText || !chatSession) return;
+    //if(!messageText || !chatSession) return;
 
     appendMessageToUI('user', inputData);
     chatInput.value = '';
@@ -336,7 +336,9 @@ async function handleStudentReply(message){
 
         loadingBubble.remove();
 
-        const data = await response.json();
+        const rawdata = await response.json();
+        const data = JSON.parse(rawdata.text);
+
         appendMessageToUI('tutor', data);
 
         saveChat({
