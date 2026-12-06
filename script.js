@@ -320,7 +320,7 @@ submitImageButton.addEventListener("click", async (e) => {
             [
                 {
                     inlineData: {
-                        mimeType: imagePayload.mimeType,
+                        mimeType: rawFile.type,
                         data: imagePayload.imageData
                     },
                 },
