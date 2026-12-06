@@ -106,14 +106,14 @@ export async function onRequestPost(context) {
         },
     };
 
-    /*const uploadedFile = await ai.files.upload({
+    const uploadedFile = await ai.files.upload({
         file: body.file,
-        mimeType: body.fileMimeType
+        mimeType: body.mimeType
     });
 
-    fileData: {
-        fileUri: uploadedFile.uri,
-        mimeType: uploadedFile.mimeType
+    /*inlineData: {
+        mimeType: body.mimeType,
+        data: body.imageData
     }*/
 
     const response = await ai.models.generateContent({
@@ -126,9 +126,10 @@ export async function onRequestPost(context) {
                 parts: [
                     { text: body.prompt },
                     {
-                        inlineData: {
-                            mimeType: body.mimeType,
-                            data: body.imageData
+                        
+                        fileData: {
+                            fileUri: uploadedFile.uri,
+                            mimeType: uploadedFile.mimeType
                         }
                     }
                 ]

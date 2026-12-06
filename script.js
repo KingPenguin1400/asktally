@@ -262,8 +262,8 @@ submitImageButton.addEventListener("click", async (e) => {
             body: JSON.stringify({
                 prompt: userQuestion,
                 imageData: imagePayload,
-                mimeType: rawFile.type,
                 file: rawFile,
+                mimeType: rawFile.type,
             })
         });
 
