@@ -115,6 +115,14 @@ export async function onRequestPost(context) {
         ),
     }));
 
+    console.log(
+        JSON.stringify(
+            body.history.at(-1),
+            null,
+            2
+        )
+    );
+
     const chat = ai.chats.create({
         model: "models/gemini-3.5-flash",
         history: cleanHistory,
