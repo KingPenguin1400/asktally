@@ -326,6 +326,13 @@ async function handleStudentReply(message){
         ),
     }));
 
+    const newCleanHistory = cleanHistory.concat([
+        {
+            role: 'user',
+            parts: [{ text: messageText }]
+        },
+    ]);
+
     const loadingBubble = document.createElement('div');
     loadingBubble.id = 'tutor-loading-indicator';
     loadingBubble.innerHTML = '<em>Tutor is thinking... 📝</em>';
@@ -337,7 +344,7 @@ async function handleStudentReply(message){
         const response = await fetch("/api/send-message", {
             method: "POST",
             body: JSON.stringify({
-                history: cleanHistory,
+                history: newCleanHistory,
                 message: messageText
             })
         });
@@ -347,11 +354,7 @@ async function handleStudentReply(message){
         const rawdata = await response.json();
         const data = rawdata.text;
 
-        const newCleanHistory = cleanHistory.concat([
-            {
-                role: 'user',
-                parts: [{ text: messageText }]
-            },
+        const newNewCleanHistory = cleanHistory.concat([
             {
                 role: 'model',
                 parts: [{ text: data }],
@@ -362,7 +365,7 @@ async function handleStudentReply(message){
 
         saveChat({
             id,
-            history: newCleanHistory,
+            history: newNewCleanHistory,
             solvedProblems: data.solvedProblems,
             questionsCompleted: data.questionsCompleted,
             totalQuestions: data.totalQuestions,
