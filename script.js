@@ -412,7 +412,7 @@ submitTextButton.addEventListener("click", async (e) => {
             },
             {
                 role: "model",
-                parts: [{ text: data }]
+                parts: [{ text: data }],
             },
         ];
 

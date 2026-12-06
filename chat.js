@@ -76,7 +76,7 @@ function deleteChat(id){
 }
 
 let chatSession = null;
-let cleanHistory = null;
+//let cleanHistory = null;
 const chatbox = document.getElementById("tutorChatBox");
 
 const chatTitleEl = document.getElementById("chatTitle");
@@ -275,8 +275,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const id = new URLSearchParams(window.location.search).get('id');
     const chat = loadChats(STORAGE_KEY)[id];
 
-    console.log(typeof chat.history[1].parts[0].text)
-    cleanHistory = chat.history.map((entry) => ({
+    //console.log(typeof chat.history[1].parts[0].text)
+    const cleanHistory = chat.history.map((entry) => ({
         role: entry.role,
         parts: entry.parts.map((p) =>
             typeof p.text === 'object' ? { text: JSON.stringify(p.text) } : p
@@ -317,6 +317,14 @@ async function handleStudentReply(message){
     chatInput.value = '';
 
     const id = new URLSearchParams(window.location.search).get('id');
+    const chat = loadChats(STORAGE_KEY)[id];
+
+    const cleanHistory = chat.history.map((entry) => ({
+        role: entry.role,
+        parts: entry.parts.map((p) =>
+            typeof p.text === 'object' ? { text: JSON.stringify(p.text) } : p
+        ),
+    }));
 
     const loadingBubble = document.createElement('div');
     loadingBubble.id = 'tutor-loading-indicator';
@@ -339,11 +347,22 @@ async function handleStudentReply(message){
         const rawdata = await response.json();
         const data = JSON.parse(rawdata.text);
 
+        const newCleanHistory = cleanHistory.concat([
+            {
+                role: 'user',
+                parts: [{ text: messageText }]
+            },
+            {
+                role: 'model',
+                parts: [{ text: data }],
+            },
+        ]);
+
         appendMessageToUI('tutor', data);
 
         saveChat({
             id,
-            history: chatSession.getHistory(),
+            history: newCleanHistory,
             solvedProblems: data.solvedProblems,
             questionsCompleted: data.questionsCompleted,
             totalQuestions: data.totalQuestions,
