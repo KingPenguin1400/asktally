@@ -338,7 +338,16 @@ async function handleStudentReply(message){
             cleanHistory[cleanHistory.length - 1]
         );
 
-        console.log(`full history: ${cleanHistory}`);
+        console.log(cleanHistory);
+        console.log(
+            "last item",
+            cleanHistory.at(-1)
+        );
+
+        console.log(
+            "second-to-last item",
+            cleanHistory.at(-2)
+        );
 
         const response = await fetch("/api/send-message", {
             method: "POST",
