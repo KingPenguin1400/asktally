@@ -338,6 +338,8 @@ async function handleStudentReply(message){
             cleanHistory[cleanHistory.length - 1]
         );
 
+        console.log(`full history: ${cleanHistory}`);
+
         const response = await fetch("/api/send-message", {
             method: "POST",
             headers: {
@@ -361,7 +363,7 @@ async function handleStudentReply(message){
 
         cleanHistory.push({
             role: 'model',
-            parts: [{ text: rawdata.text }],
+            parts: [{ text: data }],
         });
 
         appendMessageToUI('tutor', data);

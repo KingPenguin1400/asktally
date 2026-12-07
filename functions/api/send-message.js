@@ -119,10 +119,15 @@ export async function onRequestPost(context) {
         JSON.stringify(cleanHistory.at(-1), null, 2)
     );
 
+    console.log(
+        "Last history item:",
+        cleanHistory[cleanHistory.length - 1]
+    );
+
     let history = cleanHistory;
 
-    if (
-        history.length > 0 &&
+    while (
+        history.length &&
         history[history.length - 1].role === "model"
     ) {
         history = history.slice(0, -1);
