@@ -334,6 +334,10 @@ async function handleStudentReply(message){
 
     try{
 
+        console.log(
+            cleanHistory[cleanHistory.length - 1]
+        );
+
         const response = await fetch("/api/send-message", {
             method: "POST",
             headers: {

@@ -106,9 +106,9 @@ export async function onRequestPost(context) {
         },
     };
 
-    const history = body.history;
+    const bhistory = body.history;
 
-    const cleanHistory = history.map((entry) => ({
+    const cleanHistory = bhistory.map((entry) => ({
         role: entry.role,
         parts: entry.parts.map((p) =>
             typeof p.text === 'object' ? { text: JSON.stringify(p.text) } : p
@@ -116,12 +116,17 @@ export async function onRequestPost(context) {
     }));
 
     console.log(
-        JSON.stringify(
-            body.history.at(-1),
-            null,
-            2
-        )
+        JSON.stringify(cleanHistory.at(-1), null, 2)
     );
+
+    let history = cleanHistory;
+
+    if (
+        history.length > 0 &&
+        history[history.length - 1].role === "model"
+    ) {
+        history = history.slice(0, -1);
+    }
 
     const chat = ai.chats.create({
         model: "models/gemini-3.5-flash",
@@ -132,14 +137,6 @@ export async function onRequestPost(context) {
     const response = await chat.sendMessage({
         message: body.message
     });
-
-    console.log(
-        JSON.stringify(body.history, null, 2)
-    );
-
-    console.log(
-        body.history.at(-1)
-    );
 
     return Response.json({
         text: response.text
