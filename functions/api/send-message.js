@@ -6,22 +6,6 @@ export async function onRequestPost(context) {
 
         const body = await context.request.json();
 
-        console.log(
-            "=== BACKEND REQUEST ==="
-        );
-
-        console.log(
-            "Message:",
-            body.message
-        );
-
-        console.log(
-            "History roles:",
-            body.history.map(
-                m => m.role
-            )
-        );
-
         const ai = new GoogleGenAI({
             apiKey: context.env.GEMINI_API_KEY
         });
@@ -142,29 +126,11 @@ export async function onRequestPost(context) {
             history = history.slice(0, -1);
         }
 
-        console.log(
-            "Clean History:",
-            JSON.stringify(
-                cleanHistory,
-                null,
-                2
-            )
-        );
-
         const chat = ai.chats.create({
             model: "models/gemini-3.5-flash",
             history: cleanHistory,
             config: config,
         });
-
-        console.log(
-            "Last Clean History Item:",
-            JSON.stringify(
-                cleanHistory.at(-1),
-                null,
-                2
-            )
-        );
 
         console.log(
             "Incoming message:",

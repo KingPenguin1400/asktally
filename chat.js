@@ -156,7 +156,7 @@ function showSuggestedQuestions(data) {
     suggestedArea.innerHTML = "";
 
     const suggestedQuestions = data.suggestedQuestions ? data.suggestedQuestions : ["Give me a hint ng", "Can you explain that again? ng", "What should I do next? ng"];
-    console.log(suggestedQuestions);
+    //console.log(suggestedQuestions);
     const length = suggestedQuestions.length;
     for(let i = 0; i < length; i++){
         const suggestedQuestionEl = document.createElement('button');
@@ -256,7 +256,7 @@ function restoreChat(chat){
         }
     });
 
-    chat.history.forEach(entry => {
+    /*chat.history.forEach(entry => {
 
         console.log(
             "RESTORE ENTRY:",
@@ -270,7 +270,7 @@ function restoreChat(chat){
             );
         });
 
-    });
+    });*/
 
 }
 
@@ -328,20 +328,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function handleStudentReply(message){
     const messageText = message.trim();
-    console.log(
-        "Message length:",
-        messageText.length
-    );
-
-    console.log(
-        "handleStudentReply received:",
-        message
-    );
 
     if (!messageText) {
         console.error(
-            "Empty message blocked"
+            "Empty message blocked."
         );
+        const loader = document.getElementById('tutor-loading-indicator');
+        if (loader) loader.innerHTML = '<span style="color:red;">Empty message blocked. Please try again.</span>';
+        return;
+    }
+
+    if (messageText.length > 500) {
+        console.error(
+            "Message too long. Limit is 500 characters."
+        );
+        const loader = document.getElementById('tutor-loading-indicator');
+        if (loader) loader.innerHTML = '<span style="color:red;">Message too long. Limit is 500 characters. Please try again.</span>';
+        return;
+    }
+
+    if(messageText.length < 2){
+        console.error(
+            "Message too short. Limit is at least 2 characters."
+        );
+        const loader = document.getElementById('tutor-loading-indicator');
+        if (loader) loader.innerHTML = '<span style="color:red;">Message too short. Limit is at least 2 characters. Please try again.</span>';
         return;
     }
 
@@ -369,32 +380,6 @@ async function handleStudentReply(message){
 
     try{
 
-        console.log("=== SEND MESSAGE DEBUG ===");
-        console.log("Message:", messageText);
-
-        console.log(
-            "History roles:",
-            cleanHistory.map(m => m.role)
-        );
-
-        console.log(
-            "Last history item:",
-            JSON.stringify(
-                cleanHistory.at(-1),
-                null,
-                2
-            )
-        );
-
-        console.log(
-            "Second-to-last item:",
-            JSON.stringify(
-                cleanHistory.at(-2),
-                null,
-                2
-            )
-        );
-
         const response = await fetch("/api/send-message", {
             method: "POST",
             headers: {
@@ -405,11 +390,6 @@ async function handleStudentReply(message){
                 message: messageText
             })
         });
-
-        console.log(
-            "HTTP Status:",
-            response.status
-        );
 
         if (!response.ok) {
 
@@ -425,15 +405,7 @@ async function handleStudentReply(message){
         }
 
         const rawdata = await response.json();
-        console.log(
-            "Raw Response:",
-            rawdata
-        );
         const data = JSON.parse(rawdata.text);
-        console.log(
-            "Parsed Response:",
-            data
-        );
 
         loadingBubble.remove();
 
