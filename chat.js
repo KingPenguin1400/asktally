@@ -255,6 +255,23 @@ function restoreChat(chat){
             updateProgressUI(data);
         }
     });
+
+    chat.history.forEach(entry => {
+
+        console.log(
+            "RESTORE ENTRY:",
+            entry
+        );
+
+        entry.parts.forEach(part => {
+            console.log(
+                "TEXT TYPE:",
+                typeof part.text
+            );
+        });
+
+    });
+
 }
 
 suggestedArea.addEventListener("click", (event) => {
@@ -427,7 +444,7 @@ async function handleStudentReply(message){
 
         cleanHistory.push({
             role: 'model',
-            parts: [{ text: data }],
+            parts: [{ text: JSON.stringify(data) }],
         });
 
         appendMessageToUI('tutor', data);
