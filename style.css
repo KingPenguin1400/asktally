@@ -344,6 +344,16 @@ body{
 
 .homeworkItem{
     display: flex;
+    flex-direction: column;
+}
+
+.homeworkItem:hover{
+    background-color: #DCE4F7;
+    color: #1B2559;
+}
+
+.homeworkItemDivParent{
+    display: flex;
     flex-direction: row;
     gap: 10%;
     background-color: #fff;
@@ -361,18 +371,7 @@ body{
     cursor: pointer;
 }
 
-.homeworkItem:hover{
-    background-color: #DCE4F7;
-    color: #1B2559;
-}
-
-.homeworkItemDivParent{
-    display: flex;
-    flex-direction: row;
-}
-
 .close-button{
-    flex: none;
     background-color: transparent;
     width: 30px;
     height: 30px;
