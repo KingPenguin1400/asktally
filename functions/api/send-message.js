@@ -45,7 +45,7 @@ export async function onRequestPost(context) {
         systemInstruction: tallyPersona,
         temperature: 0.4,
         responseMimeType: "application/json",
-        maxoOutputTokens: 3000,
+        maxOutputTokens: 3000,
         responseSchema: {
             type: Type.OBJECT,
             properties: {
@@ -132,6 +132,19 @@ export async function onRequestPost(context) {
     ) {
         history = history.slice(0, -1);
     }
+
+    console.log(
+        JSON.stringify(cleanHistory, null, 2)
+    );
+
+    console.log(
+        cleanHistory.map(m => m.role)
+    );
+
+    console.log(
+        "History roles:",
+        cleanHistory.map(m => m.role)
+    );
 
     const chat = ai.chats.create({
         model: "models/gemini-3.5-flash",

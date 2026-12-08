@@ -334,10 +334,6 @@ async function handleStudentReply(message){
 
     try{
 
-        console.log(
-            cleanHistory[cleanHistory.length - 1]
-        );
-
         console.log(cleanHistory);
         console.log(
             "last item",

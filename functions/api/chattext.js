@@ -45,7 +45,7 @@ export async function onRequestPost(context) {
         systemInstruction: tallyPersona,
         temperature: 0.4,
         responseMimeType: "application/json",
-        maxoOutputTokens: 3000,
+        maxOutputTokens: 3000,
         responseSchema: {
             type: Type.OBJECT,
             properties: {
