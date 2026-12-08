@@ -262,7 +262,8 @@ suggestedArea.addEventListener("click", (event) => {
 
     if(suggested){
         const question = suggested.innerHTML;
-        chatInput.innerText = question;
+        console.log(`Suggested question clicked: ${question}`);
+        chatInput.value = question;
         userQuestionSubmit.click();
 
         //handleStudentReply(question);
@@ -310,6 +311,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function handleStudentReply(message){
     const messageText = message.trim();
+    console.log(
+        "Message length:",
+        messageText.length
+    );
+
+    console.log(
+        "handleStudentReply received:",
+        message
+    );
+
+    if (!messageText) {
+        console.error(
+            "Empty message blocked"
+        );
+        return;
+    }
+
     const inputData = {"reply": messageText}; // Turn raw message input text into an object so it can be passed to appendMessageToUI
     //if(!messageText || !chatSession) return;
 

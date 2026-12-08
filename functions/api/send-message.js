@@ -5,7 +5,7 @@ export async function onRequestPost(context) {
     try {
 
         const body = await context.request.json();
-        
+
         console.log(
             "=== BACKEND REQUEST ==="
         );
@@ -164,6 +164,11 @@ export async function onRequestPost(context) {
                 null,
                 2
             )
+        );
+
+        console.log(
+            "Incoming message:",
+            JSON.stringify(body.message)
         );
 
         const response = await chat.sendMessage({
