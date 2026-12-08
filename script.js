@@ -106,13 +106,16 @@ function loadPreviousChats(){
     
     for(let i = 0; i < length; i++){
         const homeworkItem = document.createElement('div');
+        const divParent = document.createElement('div');
+        divParent.className = "homeworkItemDivParent";
         const iconDiv = document.createElement('div');
         iconDiv.className = "iconDiv";
         const infoDiv = document.createElement('div');
         infoDiv.className = "infoDiv";
 
-        homeworkItem.appendChild(iconDiv);
-        homeworkItem.appendChild(infoDiv);
+        divParent.appendChild(iconDiv);
+        divParent.appendChild(infoDiv);
+        homeworkItem.appendChild(divParent);
 
         const chatId = topLevelKeys[i];
         const data = dataObj[chatId];
@@ -139,7 +142,7 @@ function loadPreviousChats(){
         closeBtn.innerHTML = '𝚡';
         closeBtn.innerHTML = '❌';
         
-        iconDiv.appendChild(closeBtn);
+        homeworkItem.appendChild(closeBtn);
 
         const iconEl = document.createElement('div');
         iconEl.className = 'chat-icon';
@@ -156,8 +159,18 @@ function loadPreviousChats(){
 
         barFill.style = `width: ${questionsCompleted / totalQuestions * 100}%`;
 
-        homeworkItem.addEventListener("click", () => {
+        divParent.addEventListener("click", () => {
             window.location.href = `chat.html?id=${chatId}`;
+        });
+
+        closeBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const confirmDelete = confirm("Are you sure you want to delete this homework?");
+            if (confirmDelete) {
+                delete dataObj[chatId];
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(dataObj));
+                homeworkSection.removeChild(homeworkItem);
+            }
         });
     }
 }
