@@ -334,15 +334,30 @@ async function handleStudentReply(message){
 
     try{
 
-        console.log(cleanHistory);
+        console.log("=== SEND MESSAGE DEBUG ===");
+        console.log("Message:", messageText);
+
         console.log(
-            "last item",
-            cleanHistory.at(-1)
+            "History roles:",
+            cleanHistory.map(m => m.role)
         );
 
         console.log(
-            "second-to-last item",
-            cleanHistory.at(-2)
+            "Last history item:",
+            JSON.stringify(
+                cleanHistory.at(-1),
+                null,
+                2
+            )
+        );
+
+        console.log(
+            "Second-to-last item:",
+            JSON.stringify(
+                cleanHistory.at(-2),
+                null,
+                2
+            )
         );
 
         const response = await fetch("/api/send-message", {
@@ -356,10 +371,36 @@ async function handleStudentReply(message){
             })
         });
 
-        loadingBubble.remove();
+        console.log(
+            "HTTP Status:",
+            response.status
+        );
+
+        if (!response.ok) {
+
+            const errorText =
+                await response.text();
+
+            console.log(
+                "Server Error Response:",
+                errorText
+            );
+
+            throw new Error(errorText);
+        }
 
         const rawdata = await response.json();
+        console.log(
+            "Raw Response:",
+            rawdata
+        );
         const data = JSON.parse(rawdata.text);
+        console.log(
+            "Parsed Response:",
+            data
+        );
+
+        loadingBubble.remove();
 
         cleanHistory.push({
             role: 'user',
