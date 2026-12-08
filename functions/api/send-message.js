@@ -153,7 +153,7 @@ export async function onRequestPost(context) {
 
         const chat = ai.chats.create({
             model: "models/gemini-3.5-flash",
-            history: cleanhistory,
+            history: cleanHistory,
             config: config,
         });
 
