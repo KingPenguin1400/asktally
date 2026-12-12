@@ -383,6 +383,22 @@ submitTextButton.addEventListener("click", async (e) => {
         return;
     }
 
+    if (messageText.length > 500) {
+        console.error(
+            "Message too long. Limit is 500 characters."
+        );
+        secondaryOutput.innerHTML = "Message too long. Limit is 500 characters.";
+        return;
+    }
+
+    if(messageText.length < 2){
+        console.error(
+            "Message too short. Limit is at least 2 characters."
+        );
+        secondaryOutput.innerHTML = "Message too short. Limit is at least 2 characters.";
+        return;
+    }
+
     try {
         console.log("Sending question to math tutor...");
 

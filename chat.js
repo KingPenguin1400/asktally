@@ -353,15 +353,6 @@ async function handleStudentReply(message){
         return;
     }
 
-    if(messageText.length < 2){
-        console.error(
-            "Message too short. Limit is at least 2 characters."
-        );
-        const loader = document.getElementById('tutor-loading-indicator');
-        if (loader) loader.innerHTML = '<span style="color:red;">Message too short. Limit is at least 2 characters. Please try again.</span>';
-        return;
-    }
-
     const inputData = {"reply": messageText}; // Turn raw message input text into an object so it can be passed to appendMessageToUI
     //if(!messageText || !chatSession) return;
 
