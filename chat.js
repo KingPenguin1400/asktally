@@ -158,6 +158,7 @@ function showSuggestedQuestions(data) {
     suggestedArea.innerHTML = "";
 
     const suggestedQuestions = data.suggestedQuestions ? data.suggestedQuestions : ["Give me a hint ng", "Can you explain that again? ng", "What should I do next? ng"];
+    //const suggestedQuestions = data.suggestedQuestions ? data.suggestedQuestions : ["Give me a hint", "Can you explain that again?", "What should I do next?"];
     //console.log(suggestedQuestions);
     const length = suggestedQuestions.length;
     for(let i = 0; i < length; i++){
@@ -208,7 +209,9 @@ function appendMessageToUI(sender, data){
 
     updateProgressUI(data);
 
-    showSuggestedQuestions(data);
+    if(sender === 'tutor'){
+        showSuggestedQuestions(data);
+    }
 
     triggerMathJax();
 }
