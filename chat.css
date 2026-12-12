@@ -198,6 +198,8 @@ hr{
 .input-area-parent{
     display: flex;
     position: sticky;
+    bottom: 0;
+    z-index: 999;
     flex-direction: column;
     max-width: 90%;
 }

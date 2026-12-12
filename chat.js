@@ -97,6 +97,8 @@ const originalImageData = originalImage ? JSON.parse(originalImage) : null;
 const originalQuestionBox = document.getElementById('originalQuestionBox');
 const chatInput = document.getElementById('chatInput');
 const userQuestionSubmit = document.getElementById('userQuestionSubmit');
+
+const returnButton = document.getElementById('return-button');
 const completedEl = document.getElementById('completed-count');
 const totalEl = document.getElementById('total-count');
 const progressBarContainer = document.getElementById('progress-bar-container');
@@ -286,6 +288,10 @@ suggestedArea.addEventListener("click", (event) => {
         //handleStudentReply(question);
     }
 });
+
+returnButton.addEventListener("click", () => {
+    window.location.href = `index.html`;
+})
 
 document.addEventListener("DOMContentLoaded", () => {
     originalQuestionBox.innerHTML = '';
