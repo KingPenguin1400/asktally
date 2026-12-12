@@ -207,9 +207,8 @@ function appendMessageToUI(sender, data){
 
     chatbox.scrollTop = chatbox.scrollHeight;
 
-    updateProgressUI(data);
-
     if(sender === 'tutor'){
+        updateProgressUI(data);
         showSuggestedQuestions(data);
     }
 
