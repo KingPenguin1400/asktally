@@ -266,7 +266,10 @@ hr{
     color: #1B2559;
     border: 2px solid #DCE4F7;
     border-radius: 16px;
-    background-color: transparent;
+    /*background-color: transparent;*/
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 
     resize: none;
     outline: none;
