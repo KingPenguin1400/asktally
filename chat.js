@@ -92,7 +92,7 @@ try { savedResponseData = JSON.parse(savedResponse); } catch (e) { console.warn(
 /*let originalImageData = null;
 try { originalImageData = JSON.parse(originalImage); } catch (e) { console.warn(e); }*/
 
-const originalImageData = JSON.parse(originalImage);
+const originalImageData = originalImage ? JSON.parse(originalImage) : null;
 
 const originalQuestionBox = document.getElementById('originalQuestionBox');
 const chatInput = document.getElementById('chatInput');
