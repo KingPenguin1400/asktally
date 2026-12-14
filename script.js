@@ -268,9 +268,9 @@ function loadChallengeBtns(){
     for(let i = 0; i < 3; i++){
         const items = Object.values(challenges);
         const randTopic = items[Math.floor(Math.random() * items.length)];
-        console.log(`Random topic ${i + 1}: ${Object.values(randTopic)}`);
+        //console.log(`Random topic ${i + 1}: ${Object.values(randTopic)}`);
         randChallenges.push(randTopic);
-        console.log(randChallenges);
+        //console.log(randChallenges);
 
         for(let y = 0; y < randChallenges.length - 1; y++){
             if(randChallenges[y] == items[randChallenges.length - 1]){
@@ -285,9 +285,9 @@ function loadChallengeBtns(){
         const topicName = randChallenges[i].topic;
         const topicIcon = randTopic.icon;
         
-        console.log(topicName)
-        console.log(topicIcon);
-        console.log(randChallenges);
+        //console.log(topicName)
+        //console.log(topicIcon);
+        //console.log(randChallenges);
     }
 
     for(let i = 0; i < randChallenges.length; i++){
@@ -298,9 +298,9 @@ function loadChallengeBtns(){
         const topicName = randChallenges[i].topic;
         const topicIcon = randChallenges[i].icon;
         
-        console.log(topicName)
-        console.log(topicIcon);
-        console.log(randChallenges);
+        //console.log(topicName)
+        //console.log(topicIcon);
+        //console.log(randChallenges);
         
         challengeCard.lastElementChild.innerHTML = topicName;
         iconDiv.firstElementChild.innerHTML = topicIcon;
