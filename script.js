@@ -646,7 +646,7 @@ submitTextButton.addEventListener("click", async (e) => {
     }
 });
 
-challengeGrid.addEventListener("click", async (e) => {
+document.getElementById("challenges").addEventListener("click", async (e) => {
     e.preventDefault();
 
     const challenge = e.target.closest('.challenge-card');
