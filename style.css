@@ -49,7 +49,6 @@
 }
 
 body{
-    margin: 0;
     font-family: "Fredoka";
     background: #f0f5ff;
     color: #1f2937;
@@ -449,7 +448,7 @@ body{
     color: #1B2559;
     background: #CFF3E8;
     border-radius: 20px;
-    height: 104px;
+    height: 150px; /*104px*/
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -460,11 +459,67 @@ body{
     font-weight: 800;
 }
 
+#challengeIconDiv{
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.search-bar{
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 10px;
+    padding: 15px;
+}
+
+#search-input{
+    font-family: "Nunito";
+    width: 80%;
+    min-height: 40px;
+    max-height: 40px;
+    padding: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+#search-result{
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    color: #1B2559;
+    background: #CFF3E8;
+    border-radius: 20px;
+    height: 150px; /*104px*/
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+#searchIconDiv{
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#searchName{
+    padding: 0;
+    margin: 0;
+}
+
 /* Name Input Styles */
 
 #name-input-container{
     align-items: center;
     justify-content: center;
+    text-align: center;
     display: flex;
     flex-direction: row;
     padding: 30px;

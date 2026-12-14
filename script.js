@@ -44,6 +44,91 @@ const secondaryTextInput = document.getElementById("secondaryTextInput");
 const secondaryOutput = document.getElementById("secondary-output");
 
 const homeworkSection = document.getElementById("homeworkSection");
+const challengeGrid = document.getElementById('challenge-grid');
+
+const searchInput = document.getElementById("search-input");
+const searchResult = document.getElementById("search-result");
+const searchIcon = document.getElementById("searchIcon");
+const searchName = document.getElementById("searchName");
+
+searchInput.value = '';
+
+const challenges = {
+    "addition": {
+        "topic": "Addition",
+        "icon": "➕",
+    },
+
+    "subtraction": {
+        "topic": "Subtraction",
+        "icon": "➖",
+    },
+
+    "multiplication": {
+        "topic": "Multiplication",
+        "icon": "✖️",
+    },
+
+    "division": {
+        "topic": "Division",
+        "icon": "➗",
+    },
+
+    "fractions": {
+        "topic": "Fractions",
+        "icon": "½",
+    },
+
+    "integers": {
+        "topic": "Negative Numbers/Integers",
+        "icon": "±",
+    },
+
+    "algebra": {
+        "topic": "Algebra/Unknowns",
+        "icon": "𝑥",
+    },
+
+    "counting": {
+        "topic": "Place Value/Counting",
+        "icon": "🔢",
+    },
+
+    "measurement": {
+        "topic": "Measurement",
+        "icon": "📏",
+    },
+
+    "time": {
+        "topic": "Time",
+        "icon": "🕒",
+    },
+
+    "money": {
+        "topic": "Money",
+        "icon": "💰",
+    },
+
+    "geometry": {
+        "topic": "Shapes/Geometry",
+        "icon": "🔺"
+    },
+
+    "data": {
+        "topic": "Data/Graphs",
+        "icon": "📊",
+    },
+
+    "patterns": {
+        "topic": "Word Problems/Patterns",
+        "icon": "🧩",
+    },
+
+    "other": {
+        "topic" : "Other",
+        "icon": "⭐",
+    }
+}
 
 dayElement.textContent = date.toLocaleDateString("en-US", {weekday: "long"});
 imageInput.value = "";
@@ -175,9 +260,100 @@ function loadPreviousChats(){
     }
 }
 
+function loadChallengeBtns(){
+
+    let randChallenges = [];
+
+    for(let i = 0; i < 3; i++){
+        const items = Object.values(challenges);
+        const randTopic = items[Math.floor(Math.random() * items.length)];
+        console.log(`Random topic ${i + 1}: ${Object.values(randTopic)}`);
+        randChallenges.push(randTopic);
+        console.log(randChallenges);
+
+        for(let y = 0; y < randChallenges.length - 1; y++){
+            if(randChallenges[y] == items[randChallenges.length - 1]){
+                randChallenges[y] = items[Math.floor(Math.random() * items.length)];
+            }else if(randChallenges[y] == randTopic){
+                console.log(`duplicate index: ${y}`);
+                randChallenges[y] = items[Math.floor(Math.random() * items.length)];
+                console.log("duplicate rand challenge");
+            }
+        }
+
+        const topicName = randChallenges[i].topic;
+        const topicIcon = randTopic.icon;
+        
+        console.log(topicName)
+        console.log(topicIcon);
+        console.log(randChallenges);
+    }
+
+    for(let i = 0; i < randChallenges.length; i++){
+        const challengeCard = challengeGrid.children[i];
+        const iconDiv = challengeCard.firstElementChild;
+        //iconDiv.style = "align-items: center; justify-content: center; text-align: center;";
+
+        const topicName = randChallenges[i].topic;
+        const topicIcon = randChallenges[i].icon;
+        
+        console.log(topicName)
+        console.log(topicIcon);
+        console.log(randChallenges);
+        
+        challengeCard.lastElementChild.innerHTML = topicName;
+        iconDiv.firstElementChild.innerHTML = topicIcon;
+
+        switch(i){
+
+            case 0:
+                challengeCard.style.background = "#CFF3E8";
+                break;
+            
+            case 1:
+                challengeCard.style.background = "#FFD9D2";
+                break;
+
+            case 2:
+                challengeCard.style.background = "#FFEFC2";
+                break;
+
+            default:
+                challengeCard.style.background = "#fff";
+                break;
+        }
+    }
+}
+
+searchInput.addEventListener('keydown', (event) => {
+    if(event.key === 'Enter' && !event.shiftKey){
+        const searchTerm = searchInput.value.toLowerCase();
+        const items = Object.values(challenges);
+        const matchedItem = Object.hasOwn(challenges, searchTerm);
+        console.log(`matchedItem: ${matchedItem}`);
+
+        searchResult.style.display = "flex";
+        //searchIconDiv.style = "align-items: center; justify-content: center; text-align: center;";
+        if(matchedItem){
+            const item = challenges[searchTerm];
+            const matchedItems = {
+                topic: item.topic,
+                icon: item.icon
+            };
+            searchName.innerHTML = matchedItems.topic;
+            searchName.parentElement = searchResult;
+            searchIcon.innerHTML = matchedItems.icon;
+        }else{
+            searchName.innerHTML = searchTerm;
+            searchIcon.innerHTML = "⭐";
+        }
+    }
+});
+
 document.addEventListener("DOMContentLoaded", function(){
-    loadStreak()
-    loadPreviousChats()
+    loadStreak();
+    loadPreviousChats();
+    loadChallengeBtns();
 });
 
 photoButton.addEventListener("click", () => {
@@ -467,6 +643,86 @@ submitTextButton.addEventListener("click", async (e) => {
     } catch (error) {
         console.error(`Error communicating with Tally: ${error}`);
         secondaryOutput.innerHTML = `Error occurred while communicating with Tally. ${error}`;
+    }
+});
+
+challengeGrid.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    const challenge = e.target.closest('.challenge-card');
+
+    if(challenge){
+        const topic = challenge.lastElementChild.innerHTML;
+        console.log(`topic clicked: ${topic}`);
+        try {
+            console.log("Sending question to math tutor...");
+
+            const response = await fetch("/api/challenge", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    topic: topic,
+                })
+            });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+
+                console.error("Server Error:");
+                console.error(errorText);
+
+                throw new Error(errorText);
+            }
+
+            const rawdata = await response.json();
+            const data = JSON.parse(rawdata.text);
+
+            console.log(`Full Tally Response: ${data}`);
+
+            secondaryOutput.innerHTML = "Success! Converting response from JSON...";
+            console.log("Success! Converting response from JSON...");
+
+            sessionStorage.setItem('intialTutorResponse', JSON.stringify(data));
+            sessionStorage.setItem('userQuestion', userQuestion);
+
+            console.log("Success! Stored question and response...");
+            secondaryOutput.innerHTML = "Success! Stored question and response...";
+
+            secondaryOutput.innerHTML = "Success! Redirecting to chat...";
+
+            const history = [
+                {
+                    role: "user",
+                    parts: [{ text: userQuestion }],
+                },
+                {
+                    role: "model",
+                    parts: [{ text: JSON.stringify(data) }],
+                },
+            ];
+
+            const id = newChatId();
+            const ICONS = ["➕", "➖", "✖️", "➗", "½", "±", "𝑥", "🔢", "📏", "🕒", "💰", "🔺", "📊", "🧩", "⭐"];
+            const chatIcon = ICONS.includes(data.chatIcon) ? data.chatIcon : "⭐";
+            
+            saveChat({
+                id,
+                title: data.chatTitle,
+                icon: chatIcon,
+                history: history,
+                solvedProblems: data.solvedProblems,
+                questionsCompleted: data.questionsCompleted,
+                totalQuestions: data.totalQuestions,
+                currentProblem: data.currentProblem,
+            });
+
+            window.location.href = `chat.html?id=${id}`;
+        } catch (error) {
+            console.error(`Error communicating with Tally: ${error}`);
+            secondaryOutput.innerHTML = `Error occurred while communicating with Tally. ${error}`;
+        }
     }
 });
 
