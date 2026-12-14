@@ -44,6 +44,7 @@ const secondaryTextInput = document.getElementById("secondaryTextInput");
 const secondaryOutput = document.getElementById("secondary-output");
 
 const homeworkSection = document.getElementById("homeworkSection");
+const challengesSec = document.getElementById("challenges");
 const challengeGrid = document.getElementById('challenge-grid');
 
 const searchInput = document.getElementById("search-input");
@@ -646,7 +647,7 @@ submitTextButton.addEventListener("click", async (e) => {
     }
 });
 
-document.getElementById("challenges").addEventListener("click", async (e) => {
+challengesSec.addEventListener("click", async (e) => {
     e.preventDefault();
 
     const challenge = e.target.closest('.challenge-card');
@@ -678,6 +679,7 @@ document.getElementById("challenges").addEventListener("click", async (e) => {
 
             const rawdata = await response.json();
             const data = JSON.parse(rawdata.text);
+            const question = `Can you please help me on this topic please: ${topic}. Give me a few questions on ${topic} only a few questions, around 4-6 to practice.`
 
             console.log(`Full Tally Response: ${data}`);
 
@@ -685,7 +687,7 @@ document.getElementById("challenges").addEventListener("click", async (e) => {
             console.log("Success! Converting response from JSON...");
 
             sessionStorage.setItem('intialTutorResponse', JSON.stringify(data));
-            sessionStorage.setItem('userQuestion', userQuestion);
+            //sessionStorage.setItem('userQuestion', userQuestion);
 
             console.log("Success! Stored question and response...");
             secondaryOutput.innerHTML = "Success! Stored question and response...";
@@ -695,7 +697,7 @@ document.getElementById("challenges").addEventListener("click", async (e) => {
             const history = [
                 {
                     role: "user",
-                    parts: [{ text: userQuestion }],
+                    parts: [{ text: question }],
                 },
                 {
                     role: "model",
