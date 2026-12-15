@@ -351,6 +351,23 @@ searchInput.addEventListener('keydown', (event) => {
     }
 });
 
+searchInput.addEventListener('input', () => {
+    const input = searchInput.value.toLowerCase();
+    console.log(`search input: ${input}`);
+    const key = Object.keys(challenges).find(name => name.startsWith(input));
+    const items = Object.values(challenges);
+    const value = key === undefined ? undefined : challenges[key];
+    console.log(`matched value: ${key === undefined ? undefined : challenges[key].topic}`);
+    searchResult.style.display = "flex";
+    if(value !== undefined){
+        searchName.innerHTML = value.topic;
+        searchIcon.innerHTML = value.icon;
+    }else{
+        searchName.innerHTML = input;
+        searchIcon.innerHTML = "⭐";
+    }
+});
+
 document.addEventListener("DOMContentLoaded", function(){
     loadStreak();
     loadPreviousChats();
